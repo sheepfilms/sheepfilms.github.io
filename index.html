@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- O YouTube exige saber de qual site o vídeo é exibido (senão mostra "Erro 153") -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sheep Films — Luiz Henrique Carneiro · Filmmaker & Editor</title>
+<meta name="description" content="Sheep Films: filmes, documentários, vlogs e conteúdo para YouTube e redes por Luiz Henrique Carneiro (Luiz Sheep), filmmaker e editor em Florianópolis.">
+<link rel="canonical" href="https://www.sheepfilms.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sheepfilms.com.br/">
+<meta property="og:title" content="Sheep Films — Luiz Henrique Carneiro">
+<meta property="og:description" content="Histórias reais, contadas com emoção. Documentário, esporte, lifestyle e YouTube. · Real stories, told with emotion.">
+<meta property="og:image" content="https://i.ytimg.com/vi/Zhc1uYi909c/maxresdefault.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff3b2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a09;
+  --bg-2:#141210;
+  --line:rgba(242,238,232,.10);
+  --line-2:rgba(242,238,232,.18);
+  --text:#f2eee8;
+  --muted:rgba(242,238,232,.58);
+  --dim:rgba(242,238,232,.24);
+  --accent:#ff3b2f;
+  --sans:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4vw,56px);
+  --max:1320px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,video,iframe{display:block;max-width:100%;border:0}
+::selection{background:var(--accent);color:#fff}
+
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- CABEÇALHO ---------- */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.header.scrolled{background:rgba(11,10,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;white-space:nowrap}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:blink 1.6s infinite;flex:none}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
+.nav{display:flex;align-items:center;gap:26px;font-size:14px}
+.nav a.link{color:var(--muted);transition:color .25s}
+.nav a.link:hover{color:var(--text)}
+.pill{display:inline-block;border:1px solid var(--line-2);border-radius:999px;padding:9px 18px;font-size:14px;transition:background .3s,color .3s,border-color .3s;white-space:nowrap;background:none;cursor:pointer}
+.pill:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px}
+.lang button{background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:6px 10px;border-radius:999px;color:var(--muted);transition:background .3s,color .3s}
+.lang button:hover{color:var(--text)}
+.lang button.on{background:var(--text);color:var(--bg)}
+
+/* ---------- ABERTURA ---------- */
+.hero{position:relative;height:260vh}
+.hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero-title{position:relative;z-index:3;display:flex;gap:.22em;font-weight:300;letter-spacing:-.045em;line-height:.9;
+  font-size:clamp(64px,19vw,300px);white-space:nowrap;pointer-events:none}
+.hero-title .w{display:inline-block;will-change:transform}
+.hero-sub{position:absolute;left:0;right:0;bottom:21vh;text-align:center;font-size:clamp(13px,1.2vw,15px);color:var(--muted);padding:0 var(--pad);z-index:3}
+.hero-sub span{color:var(--text)}
+.scroll-hint{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--dim);z-index:3;white-space:nowrap}
+.scroll-hint i{display:block;width:1px;height:46px;background:linear-gradient(var(--text),transparent);animation:drip 2s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hud{position:absolute;z-index:3;color:var(--muted);display:flex;align-items:center;gap:10px}
+.hud.tl{top:84px;left:var(--pad)} .hud.tr{top:84px;right:var(--pad)}
+.hud .rec{animation-duration:1s}
+.corner{position:absolute;width:18px;height:18px;border-color:var(--dim);border-style:solid;z-index:3}
+.corner.c1{top:72px;left:calc(var(--pad) - 8px);border-width:1px 0 0 1px}
+.corner.c2{top:72px;right:calc(var(--pad) - 8px);border-width:1px 1px 0 0}
+.corner.c3{bottom:calc(5vh - 14px);left:calc(var(--pad) - 8px);border-width:0 0 1px 1px}
+.corner.c4{bottom:calc(5vh - 14px);right:calc(var(--pad) - 8px);border-width:0 1px 1px 0}
+.media.hero-media{position:absolute;left:50%;top:50%;z-index:2;width:min(88vw,calc(78vh * 16 / 9));aspect-ratio:16/9;
+  transform:translate(-50%,-50%) scale(.12);opacity:0;will-change:transform,opacity;border-radius:14px;overflow:hidden;cursor:pointer}
+.media iframe.bgv{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.22);pointer-events:none;opacity:0;transition:opacity 1.2s}
+.media iframe.bgv.ready{opacity:1}
+
+/* ---------- MÍDIA ---------- */
+.media{display:block;position:relative;overflow:hidden;border-radius:14px;background:var(--bg-2);isolation:isolate}
+.media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.65))}
+.media-label{position:absolute;inset:auto 16px 14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;z-index:2;color:rgba(255,255,255,.82)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(54px,6vw,76px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(0,0,0,.18);transition:transform .4s var(--ease),background .3s}
+.play svg{width:28%;margin-left:6%;fill:#fff}
+.media:hover .play{transform:translate(-50%,-50%) scale(1.08);background:rgba(255,59,47,.85);border-color:transparent}
+.media:hover > img{transform:scale(1.04)}
+/* "em breve" (sem vídeo ainda) */
+.media.soon{background:radial-gradient(80% 90% at 28% 30%,#4a3020 0%,#1c1410 45%,#0b0a09 85%)}
+.soon-c{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none;
+  background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.18));text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.media.soon{cursor:pointer}
+.soon-c b{display:block;font-weight:300;font-size:clamp(40px,8vw,120px);letter-spacing:-.045em;line-height:1}
+.soon-c > div > span{display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:var(--muted)}
+
+/* ---------- SEÇÕES ---------- */
+section{position:relative}
+.section{padding:clamp(96px,14vw,180px) 0}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--muted);margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--line-2)}
+.kicker{color:var(--accent)}
+
+/* Sobre */
+.statement{font-size:clamp(30px,4.6vw,68px);line-height:1.08;letter-spacing:-.03em;font-weight:300;max-width:15em}
+.statement .wd{color:var(--dim);transition:color .5s}
+.statement .wd.on{color:var(--text)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:clamp(56px,8vw,110px);align-items:start}
+.about-txt{display:grid;gap:18px}
+.about-txt p{color:var(--muted);font-size:clamp(16px,1.3vw,18px);max-width:34em}
+.about-txt p strong{color:var(--text);font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.fact{padding:22px 12px 0 0}
+.fact b{display:block;font-weight:300;font-size:clamp(34px,4vw,54px);letter-spacing:-.03em;line-height:1}
+.fact span{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+.signature{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px}
+.signature b{color:var(--text);font-weight:400;display:block}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.langs span{border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
+.portrait{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;margin-bottom:32px;background:var(--bg-2)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);transition:filter 1.2s var(--ease),transform 1.6s var(--ease)}
+.portrait:hover img{filter:none;transform:scale(1.03)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6))}
+.portrait[data-yt]{cursor:pointer}
+.portrait .play,.portrait .media-label{z-index:2}
+.portrait:hover .play{transform:translate(-50%,-50%) scale(1.08);background:rgba(255,59,47,.85);border-color:transparent}
+
+/* Habilidades */
+.tools-title{text-align:center;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;margin:clamp(90px,12vw,150px) 0 34px;color:var(--muted)}
+.tools-title em{font-style:normal;color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.tool{flex:0 0 calc((100% - 36px) / 4);border:1px solid var(--line);border-radius:14px;padding:22px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;background:rgba(255,255,255,.015);transition:border-color .3s,transform .4s var(--ease),background .3s}
+.tool:hover{border-color:var(--line-2);transform:translateY(-4px);background:rgba(255,255,255,.04)}
+.tool .ic{min-width:38px;height:38px;padding:0 6px;border-radius:9px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:500}
+.tool small{font-size:12px;color:var(--muted);text-align:center}
+
+/* Clientes */
+.clients{padding:clamp(60px,8vw,100px) 0 0}
+.clients .mono{text-align:center;color:var(--dim);margin-bottom:26px}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-in{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .marquee-in{animation-play-state:paused}
+.marquee span{font-size:clamp(26px,3.4vw,48px);letter-spacing:-.03em;padding:22px clamp(20px,2.6vw,40px);white-space:nowrap;color:var(--muted);display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+.marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Serviços */
+.services{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:80px 1.1fr 1fr 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease);cursor:pointer}
+.svc h3{font-weight:300;font-size:clamp(24px,3vw,42px);letter-spacing:-.025em;line-height:1.05}
+.svc p{color:var(--muted);font-size:15px}
+.svc .n{color:var(--dim)}
+.svc .arr{justify-self:end;color:var(--dim);transition:transform .4s var(--ease),color .3s}
+.svc:hover{padding-left:14px}
+.svc:hover .arr{color:var(--accent);transform:translateX(6px)}
+.svc:hover .n{color:var(--accent)}
+
+/* Cases */
+.case{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+.case-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.case h3{font-weight:300;font-size:clamp(44px,7vw,108px);letter-spacing:-.045em;line-height:.95}
+.case-type{color:var(--muted);margin-top:14px;font-size:16px}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;border-bottom:1px solid var(--line-2);padding-bottom:4px;transition:border-color .3s,color .3s;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+.watch:hover{color:var(--accent);border-color:var(--accent)}
+.case > .wrap > .media{aspect-ratio:16/9}
+.case-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,64px)}
+.case-body .txt{grid-column:2;display:grid;gap:18px;color:var(--muted);font-size:clamp(15px,1.25vw,18px)}
+.case-body .txt b{color:var(--accent);font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,6vw,80px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.stat{padding:28px 26px 26px;border-right:1px solid var(--line);min-height:150px;display:flex;flex-direction:column}
+.stat:last-child{border-right:0}
+.stat b{font-weight:300;font-size:clamp(36px,4vw,58px);letter-spacing:-.035em;line-height:1}
+.stat span{color:var(--muted);font-size:13px;margin-top:10px}
+.bars{margin-top:auto;padding-top:18px;display:flex;align-items:flex-end;gap:6px;height:84px}
+.bars i{flex:1;height:var(--h);min-height:3px;border-radius:3px 3px 0 0;background:linear-gradient(var(--accent),rgba(255,59,47,.18));transform:scaleY(0);transform-origin:bottom;transition:transform 1.2s var(--ease)}
+.in .bars i{transform:scaleY(1)}
+.bars-cap{display:flex;justify-content:space-between;margin-top:8px;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,4vw,48px)}
+.tags span{border:1px solid var(--line-2);border-radius:999px;padding:10px 18px;font-size:14px;color:var(--muted)}
+
+/* Episódios */
+.eps-title{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(40px,6vw,72px);margin-bottom:16px;color:var(--muted)}
+.eps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.eps::-webkit-scrollbar{display:none}
+.ep{flex:0 0 clamp(200px,22vw,280px);scroll-snap-align:start;cursor:pointer;text-align:left;background:none;border:0}
+.ep .media{aspect-ratio:16/9;border-radius:10px}
+.ep .media .play{width:40px}
+.ep p{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep:hover p{color:var(--text)}
+.ep .views{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:4px 9px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#fff}
+
+/* Portfólio */
+.port-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.port-head h2{font-weight:300;font-size:clamp(44px,7vw,108px);letter-spacing:-.045em;line-height:.95}
+.port-ctrl{display:flex;gap:10px}
+.port-ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:none;cursor:pointer;font-size:18px;transition:background .3s,color .3s}
+.port-ctrl button:hover{background:var(--text);color:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.chip{border:1px solid var(--line-2);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--muted);background:none;cursor:pointer;transition:all .3s}
+.chip:hover{color:var(--text);border-color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip sup{font-family:var(--mono);font-size:9px;margin-left:4px;opacity:.6}
+.track{display:flex;gap:16px;overflow-x:auto;padding:0 var(--pad) 10px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track.drag .card{pointer-events:none}
+.card{flex:0 0 auto;scroll-snap-align:start;width:clamp(270px,34vw,480px);text-align:left;cursor:pointer;animation:cardIn .6s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card .media{aspect-ratio:16/9}
+.card h4{font-weight:400;font-size:16px;margin-top:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{color:var(--muted);font-size:13px;margin-top:4px}
+.port-hint{color:var(--dim);margin:26px auto 0;padding:0 var(--pad);max-width:var(--max)}
+
+/* Reels */
+.reels{margin-top:clamp(64px,8vw,110px)}
+.reels-card{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;border:1px solid var(--line);border-radius:18px;padding:clamp(26px,4vw,56px);
+  background:radial-gradient(80% 120% at 100% 0%,rgba(255,59,47,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.reels-card h3{font-weight:300;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.035em;line-height:1}
+.reels-card p{color:var(--muted);margin-top:16px;max-width:30em}
+.reels-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reels-nums div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.reels-nums b{display:block;font-weight:300;font-size:clamp(34px,3.6vw,50px);letter-spacing:-.03em;line-height:1}
+.reels-nums span{color:var(--muted);font-size:13px}
+.reels-card .pill{margin-top:26px}
+
+/* Trajetória */
+.timeline{border-top:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:170px 1fr 1.2fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl-row .yr{color:var(--accent)}
+.tl-row h3{font-weight:300;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;line-height:1.1}
+.tl-row h3 small{display:block;font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:0}
+.tl-row p{color:var(--muted);font-size:15px}
+
+/* Contato */
+.cta{text-align:center;padding:clamp(120px,16vw,220px) 0 clamp(80px,10vw,140px)}
+.cta p.lead{color:var(--muted);font-size:clamp(17px,1.6vw,22px)}
+.big-link{display:inline-block;margin-top:26px;font-size:clamp(60px,13vw,210px);line-height:.92;letter-spacing:-.055em;font-weight:300;position:relative}
+.big-link .l2{display:block}
+.big-link::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
+.big-link:hover::after{transform:scaleX(1);transform-origin:left}
+.big-link .arw{display:inline-block;color:var(--accent);transition:transform .5s var(--ease)}
+.big-link:hover .arw{transform:translate(.08em,-.08em)}
+.email{display:block;margin-top:30px;color:var(--muted);font-size:clamp(15px,1.4vw,18px)}
+.email:hover{color:var(--text)}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+.footer{border-top:1px solid var(--line);padding:28px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.footer nav{display:flex;gap:22px}
+.footer a:hover{color:var(--text)}
+
+/* Player */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,5,4,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:var(--pad);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+.lb.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
+.lb-frame{width:min(1200px,100%);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;transform:scale(.96);transition:transform .45s var(--ease)}
+.lb.open .lb-frame{transform:none}
+.lb-frame iframe{width:100%;height:100%}
+.lb-close{position:absolute;top:18px;right:var(--pad);width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:none;cursor:pointer;font-size:22px;line-height:1}
+.lb-close:hover{background:var(--text);color:var(--bg)}
+.lb-yt{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted)}
+.lb-yt:hover{color:var(--text)}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .about-grid,.case-head,.case-body,.reels-card{grid-template-columns:1fr}
+  .case-body .txt{grid-column:1}
+  .tl-row{grid-template-columns:1fr;gap:10px}
+  .portrait{max-width:420px}
+  .svc{grid-template-columns:48px 1fr 28px}
+  .svc p{grid-column:2;grid-row:2}
+  .svc .arr{grid-column:3;grid-row:1}
+}
+@media (max-width:640px){
+  .nav{gap:8px}
+  .nav a.link{display:none}
+  .pill{padding:8px 14px;font-size:13px}
+  .lang button{padding:6px 8px}
+  .brand span:last-child{font-size:14px}
+  .hud,.corner{display:none}
+  .hero-sub{bottom:24vh}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  .stat:last-child{border-bottom:0}
+  .port-ctrl{display:none}
+  .card{width:82vw}
+  .tool{flex-basis:calc((100% - 12px) / 2)}
+  .footer{justify-content:center;text-align:center}
+}
+@media (max-width:380px){ .header .pill{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!--
+  ✏️ COMO EDITAR OS TEXTOS
+  - Português: está direto aqui no HTML.
+  - Inglês: está no final do arquivo, no bloco "const EN = {...}".
+  Cada texto tem uma etiqueta data-i18n="nome"; o inglês com o mesmo nome fica no EN.
+  Link direto para a versão em inglês: https://www.sheepfilms.com.br/?lang=en
+-->
+
+<header class="header" id="header">
+  <a href="#top" class="brand"><span class="rec"></span><span>Sheep Films</span></a>
+  <nav class="nav">
+    <a class="link" href="#sobre" data-i18n="nav.about">Sobre</a>
+    <a class="link" href="#cases" data-i18n="nav.cases">Cases</a>
+    <a class="link" href="#trabalhos" data-i18n="nav.work">Trabalhos</a>
+    <a class="link" href="#contato" data-i18n="nav.contact">Contato</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+    <a class="pill" href="https://wa.me/5541998015833" target="_blank" rel="noopener" data-i18n="nav.cta">Vamos conversar</a>
+  </nav>
+</header>
+
+<!-- ================= ABERTURA ================= -->
+<section class="hero" id="top">
+  <div class="hero-sticky">
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="hud tl mono"><span class="rec"></span>REC <span id="tc">00:00:00:00</span></div>
+    <div class="hud tr mono">Florianópolis · SC · BR</div>
+
+    <h1 class="hero-title" aria-label="Sheep Films"><span class="w" id="w1">Sheep</span><span class="w" id="w2">Films</span></h1>
+
+    <!-- Vídeo que cresce ao rolar. Troque o ID do YouTube em data-yt e data-bg. -->
+    <div class="hero-media media" id="heroMedia" data-yt="Zhc1uYi909c" data-bg="Zhc1uYi909c" role="button" aria-label="Nolan e o Mar — Maldivas">
+      <div class="media-label mono" data-i18n="hero.label"><span>Nolan e o Mar · Maldivas</span><span>Assistir ▶</span></div>
+    </div>
+
+    <p class="hero-sub" id="heroSub" data-i18n="hero.sub"><span>por Luiz Henrique Carneiro</span> · Filmmaker & editor · Documentário · Esporte · Lifestyle</p>
+    <div class="scroll-hint mono" id="hint" data-i18n="hero.hint">Role para explorar<i></i></div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="section" id="sobre">
+  <div class="wrap">
+    <p class="eyebrow mono rv" data-i18n="about.eyebrow"><span class="kicker">00</span> — Sobre</p>
+    <p class="statement" id="statement" data-i18n="about.statement">Histórias reais, contadas com emoção — filmes que conectam pessoas e deixam marca.</p>
+
+    <div class="about-grid">
+      <div class="about-txt rv">
+        <p data-i18n="about.p1">Oi, meu nome é Luiz — mas a maioria me conhece como <strong>Sheep 🐑</strong>. Sou filmmaker e editor de vídeo, apaixonado por contar histórias reais com uma linguagem cinematográfica e emocional.</p>
+        <p data-i18n="about.p2">Minha jornada com o audiovisual começou num lugar inesperado: <strong>dois anos como voluntário em campos de refugiados sírios no Oriente Médio</strong>. Documentando pessoas, culturas e o dia a dia, descobri o poder de contar histórias em vídeo — e filmar deixou de ser só trabalho. Virou propósito.</p>
+        <p data-i18n="about.p3">Nos últimos 10 anos trabalhei com YouTube, esporte, lifestyle e documentário, ao lado de atletas, músicos, criadores e marcas — sempre buscando autenticidade, emoção e conexão. Hoje, pela <strong>Sheep Films</strong>, meu objetivo é criar filmes e conteúdos que pareçam de verdade.</p>
+        <div class="signature"><span class="rec"></span><div data-i18n="about.sig"><b>Luiz Henrique Carneiro</b>Filmmaker & editor · Florianópolis, SC</div></div>
+        <div class="langs" data-i18n="about.langs"><span>Português</span><span>Inglês</span><span>Disponível para projetos no Brasil e no exterior</span></div>
+      </div>
+      <div class="rv">
+        <!-- Vídeo de apresentação (em inglês). Troque o ID em data-yt se fizer uma versão nova. -->
+        <div class="portrait" data-yt="z8sWHOrQkEs" role="button" aria-label="Luiz Henrique Carneiro — Introduce">
+          <img src="img/luiz.jpg" alt="Luiz Henrique Carneiro (Sheep)" loading="lazy">
+          <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+          <div class="media-label mono" data-i18n="about.video"><span>Me conheça em 1 min · em inglês</span><span>▶</span></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><b data-count="10" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.1">anos filmando e editando</span></div>
+          <div class="fact"><b data-count="2.8" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="fact.2">views só nas séries Poatan e Dubai</span></div>
+          <div class="fact"><b data-count="90" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.3">vídeos no portfólio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="tools-title rv" data-i18n="tools.title">Do set à <em>finalização</em></h2>
+    <div class="tools rv">
+      <div class="tool"><span class="ic">Pr</span><small>Premiere Pro</small></div>
+      <div class="tool"><span class="ic">Ae</span><small>After Effects</small></div>
+      <div class="tool"><span class="ic">◐</span><small data-i18n="tool.color">Correção de cor</small></div>
+      <div class="tool"><span class="ic">Mg</span><small>Motion graphics</small></div>
+      <div class="tool"><span class="ic">“ ”</span><small>Storytelling</small></div>
+      <div class="tool"><span class="ic">9:16</span><small>Short-form</small></div>
+      <div class="tool"><span class="ic">▶</span><small data-i18n="tool.yt">Conteúdo para YouTube</small></div>
+      <div class="tool"><span class="ic">↗</span><small data-i18n="tool.strategy">Estratégia de conteúdo</small></div>
+    </div>
+  </div>
+
+  <div class="clients rv">
+    <p class="mono" data-i18n="clients.title">Já filmei e editei para</p>
+    <div class="marquee"><div class="marquee-in" id="marquee">
+      <span>Alex Poatan Pereira</span><span>Rangel Farias</span><span>Ícaro Ronchi</span><span>FHOP Music</span><span>Florianópolis House of Prayer</span><span>Maria Vieira</span><span>Santa Ceia</span><span>Doctor's TV</span><span>FHOP School</span><span>Nosso Melhor Take</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= O QUE EU FAÇO ================= -->
+<section class="section" id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono rv" data-i18n="svc.eyebrow"><span class="kicker">01</span> — O que eu faço</p>
+    <div class="services">
+      <a class="svc rv" data-goto="Documentário"><span class="n mono">01</span><h3 data-i18n="svc.1.t">Documentário</h3><p data-i18n="svc.1.p">Histórias reais com profundidade — de séries a mini-docs de marca e de bastidores.</p><span class="arr">→</span></a>
+      <a class="svc rv" data-goto="Vlog"><span class="n mono">02</span><h3 data-i18n="svc.2.t">Vlog & séries para YouTube</h3><p data-i18n="svc.2.p">Do dia de luta no UFC a viagens pelo mundo: captação e edição pensadas para reter.</p><span class="arr">→</span></a>
+      <a class="svc rv" data-goto="Podcast"><span class="n mono">03</span><h3 data-i18n="svc.3.t">Podcast</h3><p data-i18n="svc.3.p">Episódios gravados ou ao vivo com no mínimo 3 câmeras (Blackmagic 6K Pro), edição completa e cortes para o Instagram.</p><span class="arr">→</span></a>
+      <a class="svc rv" data-goto="Videoclipe"><span class="n mono">04</span><h3 data-i18n="svc.4.t">Videoclipe & ao vivo</h3><p data-i18n="svc.4.p">Clipes acústicos e gravações ao vivo para artistas e ministérios de música.</p><span class="arr">→</span></a>
+      <a class="svc rv" data-goto="Outros"><span class="n mono">05</span><h3 data-i18n="svc.5.t">Publicidade & eventos</h3><p data-i18n="svc.5.p">Fashion film, anúncios, séries promocionais e aftermovies de conferências.</p><span class="arr">→</span></a>
+      <a class="svc rv" href="#reels"><span class="n mono">06</span><h3 data-i18n="svc.6.t">Reels & Instagram</h3><p data-i18n="svc.6.p">Vídeos verticais filmados e editados — ou só a edição, com o seu material.</p><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section id="cases">
+
+  <!-- CASE 01 · POATAN -->
+  <article class="case">
+    <div class="wrap">
+      <div class="case-head">
+        <div class="rv">
+          <p class="eyebrow mono" data-i18n="case.featured">Case em destaque</p>
+          <p class="mono kicker" data-i18n="c1.kicker">01 — Série documental · Edição remota</p>
+        </div>
+        <div class="rv">
+          <h3>Alex Poatan</h3>
+          <p class="case-type" data-i18n="c1.type">Inside Fight Week · Editado de Florianópolis para Las Vegas</p>
+          <button class="watch" data-yt="9p1OdFZCyOg" data-i18n="c.watch">Assistir ao episódio ↗</button>
+        </div>
+      </div>
+      <div class="media rv" data-yt="9p1OdFZCyOg" role="button" aria-label="UFC 300 — Fight Day">
+        <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <div class="media-label mono" data-i18n="c1.label"><span>Bastidores do dia da luta · UFC 300</span><span>YouTube</span></div>
+      </div>
+      <div class="case-body">
+        <div class="txt rv" data-i18n="c1.txt">
+          <p><b>O projeto.</b> Uma série diária de vlogs em formato documental, acompanhando a intensidade, a pressão e os bastidores da semana de luta do Alex "Poatan" Pereira até o UFC 300, em Las Vegas.</p>
+          <p><b>O desafio.</b> Eu não estava em Las Vegas. O videomaker gravava o dia e me enviava o material à noite; de Florianópolis, eu editava o episódio inteiro aproveitando a diferença de fuso para lançar no YouTube o quanto antes no horário local de Las Vegas — o mais perto possível do tempo real.</p>
+        </div>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-count="1.3" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="c1.s1">visualizações nos 3 episódios da fight week</span>
+          <div class="bars"><i style="--h:10%" title="Las Vegas · 77k"></i><i style="--h:56%;transition-delay:.15s" title="UFC PI · 443k"></i><i style="--h:100%;transition-delay:.3s" title="Fight Day · 798k"></i></div>
+          <div class="bars-cap"><span>Las Vegas</span><span>Fight Day</span></div>
+        </div>
+        <div class="stat"><b data-count="61" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.likes">curtidas</span></div>
+        <div class="stat"><b data-count="3.1" data-dec="1" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.comments">comentários</span></div>
+      </div>
+      <div class="tags rv" data-i18n="c1.tags"><span>Edição</span><span>Edição remota</span><span>Entrega no mesmo dia</span><span>YouTube</span></div>
+      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps rv" data-eps='[["zPpNX7LlQxI","Chegamos em Las Vegas — Alex Pereira no UFC 300",77],["qOOMiOHjaXc","Alex Pereira encontra Jamahal Hill e Charles do Bronx no UFC PI",443],["9p1OdFZCyOg","Alex Pereira nocauteou seu oponente no UFC 300 — Bastidores do dia da luta",798],["OGbheQg5LwI","Desafiado pelo melhor boxeador peso pesado coreano — Coreia do Sul ep. 01"],["YWP7I6Kme3s","Alex Pereira vs bodybuilder coreano — Coreia do Sul ep. 02"],["LdskDnCWmW8","Alex Pereira treinando com Tai Tuivasa"],["H4v0pAhoiqg","Sparring: Alex Pereira vs boxeador peso pesado"]]'></div>
+    </div>
+  </article>
+
+  <!-- CASE 02 · RANGEL -->
+  <article class="case">
+    <div class="wrap">
+      <div class="case-head">
+        <div class="rv">
+          <p class="eyebrow mono" data-i18n="case.featured">Case em destaque</p>
+          <p class="mono kicker" data-i18n="c2.kicker">02 — Canal no YouTube · 2023–2025</p>
+        </div>
+        <div class="rv">
+          <h3>Rangel Farias</h3>
+          <p class="case-type" data-i18n="c2.type">2 anos de canal · Destaque: série em Dubai com Alex Poatan</p>
+          <button class="watch" data-yt="JBmwl5ZQNUQ" data-i18n="c2.watch">Assistir ao episódio 1 ↗</button>
+        </div>
+      </div>
+      <div class="media rv" data-yt="JBmwl5ZQNUQ" role="button" aria-label="Dubai #01">
+        <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <div class="media-label mono" data-i18n="c2.label"><span>Chegamos em Dubai · Ep. 01</span><span>YouTube</span></div>
+      </div>
+      <div class="case-body">
+        <div class="txt rv" data-i18n="c2.txt">
+          <p><b>O projeto.</b> Durante dois anos, de 2023 a 2025, captei e editei os vídeos do canal do Rangel Farias no YouTube — treinos, lutas, bastidores e viagens.</p>
+          <p><b>O destaque.</b> A série em Dubai, ao lado do Alex Poatan: oito episódios com treinos com lendas do Muay Thai e do Kickboxing, sparrings, desafios e encontros inesperados. Toda captada e editada por mim, em formato de reality e ritmo de YouTube — cada episódio com seu próprio arco, do desembarque à despedida.</p>
+        </div>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-count="1.5" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="c2.s1">visualizações nos 8 episódios de Dubai</span>
+          <div class="bars"><i style="--h:9%" title="#01 · 75k"></i><i style="--h:9%;transition-delay:.06s" title="#02 · 75k"></i><i style="--h:5%;transition-delay:.12s" title="#03 · 44k"></i><i style="--h:14%;transition-delay:.18s" title="#04 · 112k"></i><i style="--h:32%;transition-delay:.24s" title="#05 · 263k"></i><i style="--h:100%;transition-delay:.3s" title="#06 · 818k"></i><i style="--h:10%;transition-delay:.36s" title="#07 · 78k"></i><i style="--h:3%;transition-delay:.42s" title="#08 · 26k"></i></div>
+          <div class="bars-cap"><span>Ep. 01</span><span>Ep. 08</span></div>
+        </div>
+        <div class="stat"><b data-count="62" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.likes">curtidas</span></div>
+        <div class="stat"><b data-count="1.3" data-dec="1" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.comments">comentários</span></div>
+      </div>
+      <div class="tags rv" data-i18n="c2.tags"><span>Canal no YouTube</span><span>2 anos</span><span>Viagem internacional</span><span>Captação</span><span>Edição</span></div>
+      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps rv" data-eps='[["JBmwl5ZQNUQ","Chegamos em Dubai! — Dubai #01",75],["jEGVw1g2-k4","Treinando com lendas do Muay Thai e Kickboxing — Dubai #02",75],["D5V5ChTbNs0","Kickboxing vs MMA: discussão no treino — Dubai #03",44],["9-3c7y5xOIE","Rangel puxa treino para Alex Pereira e seu treinador — Dubai #04",112],["obuJ8sj13jE","Revanche contra Alex Pereira — Dubai #05",263],["DegXTg3U6Uo","Alex Pereira é desafiado na academia — Dubai #06",818],["1Hn1Yc0ZC0I","Encontramos Steven Seagal e Hasbulla — Dubai #07",78],["RGo8cJTlgUk","Chegamos ao fim — Dubai #08",26]]'></div>
+    </div>
+  </article>
+
+  <!-- CASE 03 · ÍCARO -->
+  <article class="case">
+    <div class="wrap">
+      <div class="case-head">
+        <div class="rv">
+          <p class="eyebrow mono" data-i18n="case.featured">Case em destaque</p>
+          <p class="mono kicker" data-i18n="c3.kicker">03 — Série documental · Piloto</p>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="c3.title">Nolan e o Mar</h3>
+          <p class="case-type" data-i18n="c3.type">Com o freesurfer Ícaro Ronchi · em negociação</p>
+          <button class="watch" data-yt="cALSBSEoY4s" data-i18n="c3.watch">Assistir ao episódio piloto ↗</button>
+        </div>
+      </div>
+      <div class="media rv" data-yt="cALSBSEoY4s" role="button" aria-label="Nolan e o Mar — piloto">
+        <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <div class="media-label mono" data-i18n="c3.label"><span>Nolan e o Mar · Episódio piloto</span><span>YouTube</span></div>
+      </div>
+      <div class="case-body">
+        <div class="txt rv" data-i18n="c3.txt">
+          <p><b>O projeto.</b> Uma série sobre o mar e quem vive para ele, ao lado do freesurfer Ícaro Ronchi. Os episódios piloto — incluindo um capítulo nas Maldivas — foram produzidos para apresentar a série ao mercado e hoje estão em processo de venda. Aqui, você assiste em primeira mão.</p>
+          <p><b>O trabalho.</b> Linguagem cinematográfica, tempo para respirar e trilha conduzindo a emoção: o tipo de filme em que a paisagem também é personagem.</p>
+        </div>
+      </div>
+      <div class="tags rv" data-i18n="c3.tags"><span>Série documental</span><span>Surf</span><span>Lifestyle</span><span>Episódios piloto</span><span>Em negociação</span></div>
+      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps rv" data-eps='[["cALSBSEoY4s","Nolan e o Mar — Episódio piloto"],["Zhc1uYi909c","Nolan e o Mar ep. 02 — Maldivas (teaser)"],["BxhcoQtiIl0","Ícaro Ronchi — Mentawai — May surf highlight"]]'></div>
+    </div>
+  </article>
+
+  <!-- CASE 04 · DOCUMENTÁRIO EM PRODUÇÃO
+       O teaser roda sem som no fundo (data-bg) e abre com som ao clicar (data-yt).
+       ✏️ Quando lançar: troque os dois IDs pelo do filme completo e apague o bloco
+       <div class="soon-c">...</div> (e o "soon" da classe). -->
+  <article class="case">
+    <div class="wrap">
+      <div class="case-head">
+        <div class="rv">
+          <p class="eyebrow mono" data-i18n="c4.eyebrow">Em produção</p>
+          <p class="mono kicker" data-i18n="c4.kicker">04 — Documentário · Lançamento em fevereiro</p>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="c4.title">Novo documentário</h3>
+          <p class="case-type" data-i18n="c4.type">Pré-produção, captação e edição · Sheep Films</p>
+          <button class="watch" data-yt="CCvOEzCUimw" data-i18n="c4.watch">Assistir ao teaser ↗</button>
+        </div>
+      </div>
+      <div class="media soon rv" data-yt="CCvOEzCUimw" data-bg="CCvOEzCUimw" role="button" aria-label="Teaser">
+        <div class="soon-c" data-i18n="c4.soon"><div><b>Em breve</b><span class="mono"><span class="rec"></span>Fevereiro · 2027</span></div></div>
+        <div class="media-label mono" data-i18n="c4.label"><span>Teaser</span><span>Assistir com som ▶</span></div>
+      </div>
+      <div class="case-body">
+        <div class="txt rv" data-i18n="c4.txt">
+          <p><b>O projeto.</b> Um documentário que estou finalizando agora — em breve, mais detalhes por aqui.</p>
+          <p><b>O trabalho.</b> De ponta a ponta: fiz a pré-produção, toda a captação e agora estou na edição.</p>
+        </div>
+      </div>
+      <div class="tags rv" data-i18n="c4.tags"><span>Pré-produção</span><span>Captação</span><span>Edição</span><span>Teaser</span><span>Em breve</span></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= TRABALHOS ================= -->
+<section class="section" id="trabalhos" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow mono rv" data-i18n="work.eyebrow"><span class="kicker">02</span> — Portfólio</p>
+    <div class="port-head rv">
+      <h2 data-i18n="work.title">Trabalhos</h2>
+      <div class="port-ctrl"><button type="button" id="prev" aria-label="←">←</button><button type="button" id="next" aria-label="→">→</button></div>
+    </div>
+    <div class="chips rv" id="chips"></div>
+  </div>
+  <div class="track rv" id="track"></div>
+  <p class="port-hint mono" data-i18n="work.hint">Arraste para o lado · clique para assistir</p>
+
+  <div class="wrap reels" id="reels">
+    <div class="reels-card rv">
+      <div>
+        <p class="mono kicker" style="margin-bottom:18px">Instagram</p>
+        <h3 data-i18n="reels.title">Reels que prendem<br>do primeiro segundo.</h3>
+        <p data-i18n="reels.p">Vídeos verticais para atletas, artistas e marcas — filmados e editados por mim, ou só editados a partir do seu material.</p>
+        <a class="pill" href="https://www.instagram.com/luizsheep/" target="_blank" rel="noopener" data-i18n="reels.cta">Ver no Instagram ↗</a>
+      </div>
+      <div class="reels-nums">
+        <div><b data-count="37" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="reels.n1">reels filmados e editados</span></div>
+        <div><b data-count="13" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="reels.n2">reels só de edição</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAJETÓRIA ================= -->
+<section class="section" id="trajetoria" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow mono rv" data-i18n="xp.eyebrow"><span class="kicker">03</span> — Trajetória</p>
+    <div class="timeline">
+      <div class="tl-row rv"><span class="yr mono" data-i18n="xp.1.y">2018 — hoje</span><h3 data-i18n="xp.1.t">Sheep Films<small>Filmmaker, editor e fundador</small></h3><p data-i18n="xp.1.p">Produção e edição para YouTube, redes sociais e campanhas de marketing esportivo, ao lado de atletas, criadores e marcas. Foco em storytelling, ritmo e retenção.</p></div>
+      <div class="tl-row rv"><span class="yr mono">2023 — 2025</span><h3 data-i18n="xp.2.t">Korner Management<small>Videomaker</small></h3><p data-i18n="xp.2.p">Captação e edição para Instagram, TikTok e YouTube, operando câmera, luz e áudio — e cuidando da estética e da identidade visual de cada canal.</p></div>
+      <div class="tl-row rv"><span class="yr mono">2021</span><h3 data-i18n="xp.3.t">Delivery Much<small>Conteúdo e comunicação interna</small></h3><p data-i18n="xp.3.p">Vídeos tutoriais, manuais, e-books e newsletters para entregadores, além de cursos internos e campanhas da empresa.</p></div>
+      <div class="tl-row rv"><span class="yr mono">2018 — 2020</span><h3 data-i18n="xp.4.t">Sea Digital<small>Videomaker em agência</small></h3><p data-i18n="xp.4.p">Vídeo, fotografia e criação de conteúdo para redes sociais de clientes de uma agência de publicidade.</p></div>
+      <div class="tl-row rv"><span class="yr mono">2016 — 2018</span><h3 data-i18n="xp.5.t">YWAM · Líbano<small>Voluntário e líder de equipe</small></h3><p data-i18n="xp.5.p">Liderança de uma equipe brasileira numa escola de voluntariado em Damour, no Líbano. Foi ali, documentando pessoas e o dia a dia nos campos de refugiados, que o vídeo virou propósito.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="cta" id="contato" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="lead rv" data-i18n="cta.lead">Tem uma história para contar? Vamos filmar juntos.</p>
+    <a class="big-link rv" href="https://wa.me/5541998015833" target="_blank" rel="noopener" data-i18n="cta.big">Vamos<span class="l2">conversar <span class="arw">↗</span></span></a>
+    <a class="email mono rv" href="mailto:sheepfilmsbr@gmail.com">sheepfilmsbr@gmail.com</a>
+    <div class="socials rv">
+      <a class="pill" href="https://wa.me/5541998015833" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pill" href="mailto:sheepfilmsbr@gmail.com">E-mail</a>
+      <a class="pill" href="https://www.instagram.com/luizsheep/" target="_blank" rel="noopener">Instagram</a>
+      <a class="pill" href="https://www.linkedin.com/in/luizhqc/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="curriculo.pdf" target="_blank" rel="noopener" data-i18n="cta.cv">Currículo (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span data-i18n="footer">© 2026 Sheep Films — Luiz Henrique Carneiro · Todos os direitos reservados</span>
+  <nav><a href="https://www.instagram.com/luizsheep/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/luizhqc/" target="_blank" rel="noopener">LinkedIn</a><a href="#top" data-i18n="footer.top">Topo ↑</a></nav>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="×">×</button>
+  <div class="lb-frame" id="lbFrame"></div>
+  <a class="lb-yt mono" id="lbYt" href="#" target="_blank" rel="noopener" data-i18n="lb.yt">Abrir no YouTube ↗</a>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️ LISTA DE TRABALHOS — para adicionar um vídeo, copie uma linha.
+   O ID é o código depois de "watch?v=" no link do YouTube.
+   Categorias: Documentário, Vlog, Podcast, Videoclipe, Outros
+   ===================================================================== */
+const TRABALHOS = [
+  {id:"OLBhA4AhlhI", t:"Day in Life · Ep. 01 · Vitorino", c:"Documentário", by:"Sheep Films"},
+  {id:"FjPk1zRCsDc", t:"O que é adoração profética · Série Adoração Profética ep. 1", c:"Documentário", by:"FHOP"},
+  {id:"wp1DyBthrfA", t:"Christmas Project · Interview", c:"Documentário", by:"Sheep Films"},
+  {id:"cwtvQGUn7Kg", t:"Documentário: por trás do álbum De Volta", c:"Documentário", by:"FHOP Music"},
+  {id:"0Xbm-Ksghkg", t:"Depoimento alunos Fascinação", c:"Documentário", by:"Sheep Films"},
+  {id:"0NgLDuAotio", t:"A vida de um lutador de MMA · Willian Lima", c:"Documentário", by:"Rangel Farias"},
+  {id:"Bx2sFeDeTRs", t:"Meu Maior Motivo · \"O que você faria pelo seu filho?\" ep. 01", c:"Documentário", by:"Doctor's TV"},
+  {id:"9p1OdFZCyOg", t:"Alex Pereira nocauteou seu oponente no UFC 300 · Bastidores", c:"Vlog", by:"Alex Poatan"},
+  {id:"JBmwl5ZQNUQ", t:"Chegamos em Dubai! · Alex Pereira e Rangel Farias", c:"Vlog", by:"Rangel Farias"},
+  {id:"lwXw57obnmA", t:"Rangel Farias manda a real sobre o Fight Music Show 5", c:"Vlog", by:"Rangel Farias"},
+  {id:"zteCDfgWSyE", t:"Invadimos a casa do Rey Physique", c:"Vlog", by:"Maria Vieira"},
+  {id:"Qg5BcuR829w", t:"Lutadora de Muay Thai no Aikido · primeira aula", c:"Vlog", by:"Maria Vieira"},
+  {id:"vekMXDv6ZVw", t:"A importância do corner na luta · Hulkinho no Aspera N1", c:"Vlog", by:"Rangel Farias"},
+  {id:"6jH786vMSmo", t:"Sparring brutal de Muay Thai", c:"Vlog", by:"Maria Vieira"},
+  {id:"qUS10J3PiHE", t:"Treino de boxe insano", c:"Vlog", by:"Maria Vieira"},
+  {id:"P2bKaKsOJec", t:"Alex Poatan desafiou Rangel Farias no sparring", c:"Vlog", by:"Rangel Farias"},
+  {id:"JJJFXiDjoSM", t:"Cascata Encantada em Paulo Lopes · Parte 1", c:"Vlog", by:"Nosso Melhor Take"},
+  {id:"TQ1y4hBomuI", t:"Traz pra Mesa com Paulo Vicente", c:"Podcast", by:"FHOP"},
+  {id:"Mzfq7LV0b2k", t:"Traz pra Mesa com Fábio Coelho", c:"Podcast", by:"FHOP"},
+  {id:"qyRRySRr5rA", t:"Traz pra Mesa com Os Bravos", c:"Podcast", by:"FHOP"},
+  {id:"BVVXRyVBlZY", t:"Traz pra Mesa · Criatividade bíblica", c:"Podcast", by:"FHOP"},
+  {id:"WH_jwJA29iA", t:"Eu Vi Alguém Mais Belo (Acústico) · fhop music 10 anos", c:"Videoclipe", by:"FHOP Music"},
+  {id:"QIhJA1dxUcU", t:"Os Que Olham Para Ti (Acústico) · fhop music 10 anos", c:"Videoclipe", by:"FHOP Music"},
+  {id:"w9OgLKtzcuQ", t:"Pregue a Palavra (Ao Vivo)", c:"Videoclipe", by:"Santa Ceia"},
+  {id:"sXAhec0NRYc", t:"Fashion Film · FHOP Store", c:"Outros", by:"Sheep Films"},
+  {id:"OqG7o8zDnSc", t:"Aftermovie · Orai Conf.", c:"Outros", by:"Sheep Films"},
+  {id:"QQB1ErQT2zU", t:"Promo Series ep. 01 · FHOP Conf", c:"Outros", by:"Sheep Films"},
+  {id:"kVovj38D4Lk", t:"Ads · FHOP School", c:"Outros", by:"Sheep Films"},
+  {id:"KGVloUQkPCQ", t:"Treino Poatan · Florianópolis", c:"Outros", by:"Sheep Films"},
+  {id:"UNivqZmk4Sk", t:"Projeto Além das Ondas", c:"Outros", by:"Sheep Films"},
+  {id:"u8TELi2Lv4o", t:"Teaser · Projeto AMAzônia", c:"Outros", by:"Sheep Films"},
+];
+
+/* =====================================================================
+   ✏️ VERSÃO EM INGLÊS — mesmo nome da etiqueta data-i18n do HTML.
+   ===================================================================== */
+const EN = {
+  "nav.about":"About", "nav.cases":"Cases", "nav.work":"Work", "nav.contact":"Contact", "nav.cta":"Let's talk",
+  "hero.label":"<span>Nolan and the Sea · Maldives</span><span>Watch ▶</span>",
+  "hero.sub":"<span>by Luiz Henrique Carneiro</span> · Filmmaker & editor · Documentary · Sports · Lifestyle",
+  "hero.hint":"Scroll to explore<i></i>",
+  "about.eyebrow":'<span class="kicker">00</span> — About',
+  "about.statement":"Real stories, told with emotion — films that connect people and leave a mark.",
+  "about.p1":"Hi, my name is Luiz — but most people know me as <strong>Sheep 🐑</strong>. I'm a filmmaker and video editor from Brazil, passionate about telling real stories through cinematic, emotionally driven content.",
+  "about.p2":"My journey with filmmaking started in an unexpected place: <strong>two years volunteering in Syrian refugee camps in the Middle East</strong>. While documenting people, cultures and everyday moments, I discovered the power of storytelling through video — and filmmaking became more than work. It became purpose.",
+  "about.p3":"Over the past 10 years I've worked across YouTube, sports, lifestyle and documentary, alongside athletes, musicians, creators and brands — always searching for authenticity, emotion and connection. Today, through <strong>Sheep Films</strong>, my goal is to create films and content that feel real.",
+  "about.sig":"<b>Luiz Henrique Carneiro</b>Filmmaker & editor · Florianópolis, Brazil",
+  "about.langs":"<span>Portuguese</span><span>English</span><span>Available for projects in Brazil and abroad</span>",
+  "fact.1":"years shooting and editing", "fact.2":"views on the Poatan and Dubai series alone", "fact.3":"videos in the portfolio",
+  "tools.title":"From set to <em>final cut</em>",
+  "tool.color":"Color correction", "tool.yt":"YouTube content", "tool.strategy":"Content strategy",
+  "clients.title":"I've shot and edited for",
+  "svc.eyebrow":'<span class="kicker">01</span> — What I do',
+  "svc.1.t":"Documentary", "svc.1.p":"Real stories with depth — from series to brand and behind-the-scenes mini-docs.",
+  "svc.2.t":"Vlogs & YouTube series", "svc.2.p":"From fight day at the UFC to trips around the world: shooting and editing built for retention.",
+  "svc.3.t":"Podcast", "svc.3.p":"Recorded or live episodes with at least 3 cameras (Blackmagic 6K Pro), full episode edit and clips for Instagram.",
+  "svc.4.t":"Music videos & live", "svc.4.p":"Acoustic sessions and live recordings for artists and worship music ministries.",
+  "svc.5.t":"Advertising & events", "svc.5.p":"Fashion films, ads, promo series and conference aftermovies.",
+  "svc.6.t":"Reels & Instagram", "svc.6.p":"Vertical videos shot and edited — or edit-only, from your own footage.",
+  "case.featured":"Featured case", "c.watch":"Watch the episode ↗", "c.likes":"likes", "c.comments":"comments",
+  "c.eps":"<span>Episodes</span><span>Drag →</span>",
+  "c1.kicker":"01 — Documentary series · Remote editing",
+  "c1.type":"Inside Fight Week · Edited from Florianópolis for Las Vegas",
+  "c1.label":"<span>Fight day behind the scenes · UFC 300</span><span>YouTube</span>",
+  "c1.txt":"<p><b>The project.</b> A daily, documentary-style vlog series capturing the intensity, pressure and backstage moments of Alex \"Poatan\" Pereira's fight week leading up to UFC 300 in Las Vegas.</p><p><b>The challenge.</b> I wasn't in Las Vegas. The videographer shot the day and sent me the footage at night; from Florianópolis, I edited each full episode and used the time difference to get it on YouTube as early as possible in Las Vegas local time — as close to real time as it gets.</p>",
+  "c1.s1":"views across the 3 fight week episodes",
+  "c1.tags":"<span>Editing</span><span>Remote editing</span><span>Same-day delivery</span><span>YouTube</span>",
+  "c2.kicker":"02 — YouTube channel · 2023–2025",
+  "c2.type":"2 years on the channel · Highlight: Dubai series with Alex Poatan",
+  "c2.watch":"Watch episode 1 ↗",
+  "c2.label":"<span>We made it to Dubai · Ep. 01</span><span>YouTube</span>",
+  "c2.txt":"<p><b>The project.</b> For two years, from 2023 to 2025, I shot and edited the videos for Rangel Farias's YouTube channel — training, fights, behind the scenes and travel.</p><p><b>The highlight.</b> The Dubai series alongside Alex Poatan: eight episodes of training with Muay Thai and Kickboxing legends, sparring, challenges and unexpected encounters. Fully shot and edited by me, in a reality format with YouTube pacing — each episode with its own arc, from landing to goodbye.</p>",
+  "c2.s1":"views across the 8 Dubai episodes",
+  "c2.tags":"<span>YouTube channel</span><span>2 years</span><span>International travel</span><span>Shooting</span><span>Editing</span>",
+  "c3.kicker":"03 — Documentary series · Pilot",
+  "c3.title":"Nolan and the Sea",
+  "c3.type":"With freesurfer Ícaro Ronchi · currently being pitched",
+  "c3.watch":"Watch the pilot ↗",
+  "c3.label":"<span>Nolan and the Sea · Pilot episode</span><span>YouTube</span>",
+  "c3.txt":"<p><b>The project.</b> A series about the ocean and the people who live for it, with freesurfer Ícaro Ronchi. The pilot episodes — including a chapter in the Maldives — were produced to pitch the series and are now in the sales process. You're seeing them here first.</p><p><b>The approach.</b> Cinematic language, room to breathe and a score that carries the emotion: the kind of film where the landscape is a character too.</p>",
+  "c3.tags":"<span>Documentary series</span><span>Surf</span><span>Lifestyle</span><span>Pilot episodes</span><span>In negotiation</span>",
+  "c4.eyebrow":"In production",
+  "c4.kicker":"04 — Documentary · Releasing in February",
+  "c4.title":"New documentary",
+  "c4.type":"Pre-production, shooting and editing · Sheep Films",
+  "c4.soon":'<div><b>Coming soon</b><span class="mono"><span class="rec"></span>February · 2027</span></div>',
+  "c4.txt":"<p><b>The project.</b> A documentary I'm finishing right now — more details here soon.</p><p><b>The work.</b> End to end: I handled pre-production, shot all of it and I'm now in the edit.</p>",
+  "c4.tags":"<span>Pre-production</span><span>Shooting</span><span>Editing</span><span>Teaser</span><span>Coming soon</span>",
+  "c4.watch":"Watch the teaser ↗",
+  "c4.label":"<span>Teaser</span><span>Watch with sound ▶</span>",
+  "about.video":"<span>Meet me in 1 minute</span><span>▶</span>",
+  "work.eyebrow":'<span class="kicker">02</span> — Portfolio',
+  "work.title":"Work", "work.hint":"Drag sideways · click to watch",
+  "reels.title":"Reels that hook<br>from the first second.",
+  "reels.p":"Vertical videos for athletes, artists and brands — shot and edited by me, or edit-only from your footage.",
+  "reels.cta":"See on Instagram ↗", "reels.n1":"reels shot and edited", "reels.n2":"edit-only reels",
+  "xp.eyebrow":'<span class="kicker">03</span> — Experience',
+  "xp.1.y":"2018 — present",
+  "xp.1.t":"Sheep Films<small>Filmmaker, editor & founder</small>",
+  "xp.1.p":"Producing and editing content for YouTube, social media and sports marketing campaigns, alongside athletes, creators and brands. Focused on storytelling, pacing and audience retention.",
+  "xp.2.t":"Korner Management<small>Videographer & editor</small>",
+  "xp.2.p":"Shooting and editing for Instagram, TikTok and YouTube, running camera, lighting and audio — and keeping each channel's aesthetic and visual identity consistent.",
+  "xp.3.t":"Delivery Much<small>Content & internal communications</small>",
+  "xp.3.p":"Tutorial videos, manuals, e-books and newsletters for delivery partners, plus internal training courses and company campaigns.",
+  "xp.4.t":"Sea Digital<small>Videographer at an ad agency</small>",
+  "xp.4.p":"Video, photography and content creation for the social media of an advertising agency's clients.",
+  "xp.5.t":"YWAM · Lebanon<small>Volunteer & team leader</small>",
+  "xp.5.p":"Led a Brazilian team at a cross-cultural volunteer school in Damour, Lebanon. It was there, documenting people and daily life in the refugee camps, that video became purpose.",
+  "cta.lead":"Got a story to tell? Let's film it together.",
+  "cta.big":'Let\'s<span class="l2">talk <span class="arw">↗</span></span>',
+  "cta.cv":"Resume (PDF)",
+  "footer":"© 2026 Sheep Films — Luiz Henrique Carneiro · All rights reserved",
+  "footer.top":"Top ↑",
+  "lb.yt":"Open on YouTube ↗",
+};
+const CAT_EN = {"Todos":"All","Documentário":"Documentary","Vlog":"Vlog","Podcast":"Podcast","Videoclipe":"Music video","Outros":"Other"};
+const META = {
+  pt:{desc:"Sheep Films: filmes, documentários, vlogs e conteúdo para YouTube e redes por Luiz Henrique Carneiro (Luiz Sheep), filmmaker e editor em Florianópolis."},
+  en:{desc:"Sheep Films: films, documentaries, vlogs and YouTube & social content by Luiz Henrique Carneiro (Luiz Sheep), filmmaker and editor based in Florianópolis, Brazil."}
+};
+
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const ease=t=>1-Math.pow(1-t,3);
+  const PLAY='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>';
+  const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+  /* guarda o português original antes de qualquer troca */
+  const i18nNodes=[...document.querySelectorAll('[data-i18n]')];
+  const PT=new Map(i18nNodes.map(n=>[n,n.innerHTML]));
+  let lang='pt';
+
+  function thumb(id){
+    const img=new Image(); img.alt=''; img.loading='lazy'; img.decoding='async';
+    img.src=`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    img.onload=()=>{ if(img.naturalWidth<200 && !img.dataset.f){img.dataset.f=1; img.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} };
+    img.onerror=()=>{ if(!img.dataset.f){img.dataset.f=1; img.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} };
+    return img;
+  }
+  document.querySelectorAll('.media[data-yt]').forEach(m=>m.prepend(thumb(m.dataset.yt)));
+
+  /* episódios */
+  const viewsLabel=n=>lang==='en'?`${n}K views`:`${n} mil views`;
+  document.querySelectorAll('.eps[data-eps]').forEach(box=>{
+    JSON.parse(box.dataset.eps).forEach(([id,t,n])=>{
+      const b=document.createElement('button'); b.className='ep'; b.type='button'; b.dataset.yt=id;
+      b.innerHTML=`<div class="media">${n?`<span class="views" data-n="${n}"></span>`:''}${PLAY}</div><p>${esc(t)}</p>`;
+      b.querySelector('.media').prepend(thumb(id)); box.appendChild(b);
+    });
+  });
+  function refreshViews(){ document.querySelectorAll('.views[data-n]').forEach(v=>v.textContent=viewsLabel(v.dataset.n)); }
+
+  /* player */
+  const lb=document.getElementById('lb'), lbFrame=document.getElementById('lbFrame'), lbYt=document.getElementById('lbYt');
+  /* O player embutido só funciona quando o site está num endereço http/https.
+     Aberto como arquivo no computador, o YouTube recusa (Erro 153): aí abrimos no YouTube. */
+  const CAN_EMBED=/^https?:$/.test(location.protocol);
+  const ORIGIN=CAN_EMBED?`&origin=${encodeURIComponent(location.origin)}`:'';
+  function openVideo(id){
+    if(!CAN_EMBED){ window.open(`https://www.youtube.com/watch?v=${id}`,'_blank','noopener'); return; }
+    lbFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=${lang}${ORIGIN}" title="YouTube" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    lbYt.href=`https://www.youtube.com/watch?v=${id}`;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('lock');
+  }
+  function closeVideo(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('lock'); setTimeout(()=>lbFrame.innerHTML='',350); }
+  document.getElementById('lbClose').onclick=closeVideo;
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeVideo(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') closeVideo(); });
+  let dragMoved=false;
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('[data-yt]'); if(!el) return;
+    if(el.closest('#track') && dragMoved) { e.preventDefault(); return; }
+    e.preventDefault(); openVideo(el.dataset.yt);
+  });
+
+  /* abertura */
+  const header=document.getElementById('header');
+  const hero=document.querySelector('.hero'), w1=document.getElementById('w1'), w2=document.getElementById('w2'),
+        hm=document.getElementById('heroMedia'), sub=document.getElementById('heroSub'), hint=document.getElementById('hint');
+  function heroFrame(){
+    const total=hero.offsetHeight-innerHeight;
+    const p=reduce?1:clamp(-hero.getBoundingClientRect().top/total,0,1);
+    const e=ease(clamp(p/0.85,0,1)), half=innerWidth/2;
+    w1.style.transform=`translateX(${-e*(half+w1.offsetWidth*.5)}px)`;
+    w2.style.transform=`translateX(${e*(half+w2.offsetWidth*.5)}px)`;
+    hm.style.transform=`translate(-50%,-50%) scale(${0.12+0.88*e})`;
+    hm.style.opacity=clamp(p*7,0,1);
+    const f=1-clamp(p*5,0,1); sub.style.opacity=f; hint.style.opacity=f;
+  }
+  /* vídeos de fundo (sem som, em loop): qualquer .media com data-bg */
+  function bgVideo(m){
+    if(reduce || !CAN_EMBED || !m.dataset.bg || m.dataset.bgOn) return; m.dataset.bgOn=1;
+    const id=m.dataset.bg, f=document.createElement('iframe');
+    f.className='bgv';
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1${ORIGIN}`;
+    f.allow='autoplay; encrypted-media'; f.referrerPolicy='strict-origin-when-cross-origin'; f.tabIndex=-1; f.title=''; f.setAttribute('aria-hidden','true');
+    /* só mostra o vídeo quando ele já está tocando (esconde a tela inicial do YouTube)
+       e desliga a legenda automática que o YouTube liga em vídeo sem som */
+    const show=()=>f.classList.add('ready');
+    const post=o=>{ try{ f.contentWindow.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com') }catch(e){} };
+    addEventListener('message',e=>{
+      if(e.source!==f.contentWindow) return;
+      let d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data }catch(_){ return }
+      const st=d && (d.event==='onStateChange' ? d.info : d.info && d.info.playerState);
+      if(st===1) setTimeout(show,350);
+    });
+    f.onload=()=>{
+      post({event:'listening',id});
+      let n=0; const t=setInterval(()=>{ post({event:'command',func:'unloadModule',args:['captions']}); post({event:'command',func:'unloadModule',args:['cc']}); if(++n>16) clearInterval(t); },500);
+      setTimeout(show,6000); /* garantia, caso o YouTube não avise */
+    };
+    m.insertBefore(f,m.querySelector('.soon-c, .media-label'));
+  }
+  addEventListener('load',()=>bgVideo(hm));
+  const bgIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ bgVideo(e.target); bgIO.unobserve(e.target); } }),{rootMargin:'300px 0px'});
+  document.querySelectorAll('.media[data-bg]').forEach(m=>{ if(m!==hm) bgIO.observe(m); });
+
+  /* frase que acende */
+  const st=document.getElementById('statement'); let words=[];
+  function splitStatement(){
+    st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="wd">${w}</span>`).join(' ');
+    words=[...st.querySelectorAll('.wd')];
+  }
+  function statementFrame(){
+    const r=st.getBoundingClientRect();
+    const p=reduce?1:clamp((innerHeight*0.85-r.top)/(r.height+innerHeight*0.35),0,1);
+    const n=Math.round(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  let ticking=false;
+  function onScroll(){ if(ticking)return; ticking=true; requestAnimationFrame(()=>{
+    header.classList.toggle('scrolled',scrollY>40); heroFrame(); statementFrame(); ticking=false; }); }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
+
+  /* timecode */
+  const tc=document.getElementById('tc'), t0=performance.now(), pad=n=>String(n).padStart(2,'0');
+  (function tick(){ const s=(performance.now()-t0)/1000, fr=Math.floor((s%1)*24);
+    tc.textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(Math.floor(s)%60)}:${pad(fr)}`;
+    if(!reduce) requestAnimationFrame(tick); })();
+
+  const mq=document.getElementById('marquee'); mq.innerHTML+=mq.innerHTML;
+
+  /* contadores */
+  function fmtCount(el,v){
+    const dec=+(el.dataset.dec||0), pre=el.dataset.prefix||'';
+    const suf=lang==='en'?(el.dataset.suffixEn??el.dataset.suffix??''):(el.dataset.suffix||'');
+    return pre+v.toLocaleString(lang==='en'?'en-US':'pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  }
+  function countUp(el){
+    const end=parseFloat(el.dataset.count); el.dataset.done=1;
+    if(reduce){el.textContent=fmtCount(el,end);return}
+    const dur=1800, s=performance.now();
+    (function f(now){const t=clamp((now-s)/dur,0,1); el.textContent=fmtCount(el,end*ease(t)); if(t<1)requestAnimationFrame(f)})(s);
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting)return;
+    e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target);
+  }),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* portfólio */
+  const track=document.getElementById('track'), chips=document.getElementById('chips');
+  const CATS=['Todos','Documentário','Vlog','Podcast','Videoclipe','Outros'];
+  const catLabel=c=>lang==='en'?(CAT_EN[c]||c):c;
+  let currentCat='Todos';
+  function render(cat){
+    currentCat=cat; track.innerHTML=''; track.scrollLeft=0;
+    TRABALHOS.filter(v=>cat==='Todos'||v.c===cat).forEach((v,i)=>{
+      const a=document.createElement('a'); a.className='card'; a.href=`https://www.youtube.com/watch?v=${v.id}`; a.dataset.yt=v.id;
+      a.style.animationDelay=Math.min(i,6)*60+'ms';
+      a.innerHTML=`<div class="media">${PLAY}</div><h4>${esc(v.t)}</h4><p>${esc(catLabel(v.c))} · ${esc(v.by)}</p>`;
+      a.querySelector('.media').prepend(thumb(v.id)); track.appendChild(a);
+    });
+    chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===cat));
+  }
+  function renderChips(){
+    chips.innerHTML='';
+    CATS.forEach(cat=>{
+      const n=cat==='Todos'?TRABALHOS.length:TRABALHOS.filter(v=>v.c===cat).length;
+      const b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.cat=cat;
+      b.innerHTML=`${esc(catLabel(cat))}<sup>${n}</sup>`; b.onclick=()=>render(cat); chips.appendChild(b);
+    });
+  }
+  document.querySelectorAll('[data-goto]').forEach(s=>s.addEventListener('click',()=>{
+    render(s.dataset.goto); document.getElementById('trabalhos').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  }));
+  let down=false,sx=0,sl=0;
+  track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse')return; down=true;dragMoved=false;sx=e.clientX;sl=track.scrollLeft; });
+  addEventListener('pointermove',e=>{ if(!down)return; const dx=e.clientX-sx; if(Math.abs(dx)>5){dragMoved=true;track.classList.add('drag')} track.scrollLeft=sl-dx; });
+  addEventListener('pointerup',()=>{ if(!down)return; down=false; setTimeout(()=>{track.classList.remove('drag');dragMoved=false},0); });
+  track.addEventListener('dragstart',e=>e.preventDefault());
+  const step=()=>(track.querySelector('.card')?.offsetWidth||300)+16;
+  document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+  document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+
+  /* idioma PT / EN */
+  function setLang(l,fromUser){
+    lang=l==='en'?'en':'pt';
+    document.documentElement.lang=lang==='en'?'en':'pt-BR';
+    i18nNodes.forEach(n=>{ const v=lang==='en'?EN[n.dataset.i18n]:PT.get(n); if(v!=null) n.innerHTML=v; });
+    document.querySelector('meta[name=description]').content=META[lang].desc;
+    splitStatement(); statementFrame();
+    document.querySelectorAll('[data-count][data-done]').forEach(el=>el.textContent=fmtCount(el,parseFloat(el.dataset.count)));
+    refreshViews(); renderChips(); render(currentCat);
+    document.querySelectorAll('.lang button').forEach(b=>{ const on=b.dataset.lang===lang; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    if(fromUser){
+      try{ localStorage.setItem('lang',lang) }catch(e){}
+      try{ const u=new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u) }catch(e){}
+    }
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+
+  /* idioma inicial: ?lang=en no link > escolha salva > idioma do navegador */
+  let initial=null;
+  try{ initial=new URLSearchParams(location.search).get('lang') }catch(e){}
+  if(!initial){ try{ initial=localStorage.getItem('lang') }catch(e){} }
+  if(!initial){ initial=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en' }
+  setLang(initial,false);
+  onScroll();
+})();
+</script>
+</body>
+</html>
