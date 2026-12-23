@@ -198,6 +198,15 @@ section{position:relative}
 .eps-title{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(40px,6vw,72px);margin-bottom:16px;color:var(--muted)}
 .eps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .eps::-webkit-scrollbar{display:none}
+.eps{cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.eps.at-end{-webkit-mask-image:none;mask-image:none}
+.eps.drag{cursor:grabbing;scroll-snap-type:none}
+.eps.drag .ep{pointer-events:none}
+.eps-nav{display:flex;gap:8px}
+.eps-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:none;cursor:pointer;font-size:15px;transition:background .3s,color .3s,opacity .3s}
+.eps-nav button:hover:not(:disabled){background:var(--text);color:var(--bg)}
+.eps-nav button:disabled{opacity:.3;cursor:default}
+.eps-title.no-scroll .eps-nav{visibility:hidden}
 .ep{flex:0 0 clamp(200px,22vw,280px);scroll-snap-align:start;cursor:pointer;text-align:left;background:none;border:0}
 .ep .media{aspect-ratio:16/9;border-radius:10px}
 .ep .media .play{width:40px}
@@ -412,7 +421,7 @@ section{position:relative}
       <a class="svc rv" data-goto="Podcast"><span class="n mono">03</span><h3 data-i18n="svc.3.t">Podcast</h3><p data-i18n="svc.3.p">Episódios gravados ou ao vivo com no mínimo 3 câmeras (Blackmagic 6K Pro), edição completa e cortes para o Instagram.</p><span class="arr">→</span></a>
       <a class="svc rv" data-goto="Videoclipe"><span class="n mono">04</span><h3 data-i18n="svc.4.t">Videoclipe & ao vivo</h3><p data-i18n="svc.4.p">Clipes acústicos e gravações ao vivo para artistas e ministérios de música.</p><span class="arr">→</span></a>
       <a class="svc rv" data-goto="Outros"><span class="n mono">05</span><h3 data-i18n="svc.5.t">Publicidade & eventos</h3><p data-i18n="svc.5.p">Fashion film, anúncios, séries promocionais e aftermovies de conferências.</p><span class="arr">→</span></a>
-      <a class="svc rv" href="#reels"><span class="n mono">06</span><h3 data-i18n="svc.6.t">Reels & Instagram</h3><p data-i18n="svc.6.p">Vídeos verticais filmados e editados — ou só a edição, com o seu material.</p><span class="arr">→</span></a>
+      <a class="svc rv reels-go" href="reels.html"><span class="n mono">06</span><h3 data-i18n="svc.6.t">Reels & Instagram</h3><p data-i18n="svc.6.p">Vídeos verticais filmados e editados — ou só a edição, com o seu material.</p><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -453,7 +462,7 @@ section{position:relative}
         <div class="stat"><b data-count="3.1" data-dec="1" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.comments">comentários</span></div>
       </div>
       <div class="tags rv" data-i18n="c1.tags"><span>Edição</span><span>Edição remota</span><span>Entrega no mesmo dia</span><span>YouTube</span></div>
-      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps-title mono rv"><span data-i18n="c.eps">Episódios · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
       <div class="eps rv" data-eps='[["zPpNX7LlQxI","Chegamos em Las Vegas — Alex Pereira no UFC 300",77],["qOOMiOHjaXc","Alex Pereira encontra Jamahal Hill e Charles do Bronx no UFC PI",443],["9p1OdFZCyOg","Alex Pereira nocauteou seu oponente no UFC 300 — Bastidores do dia da luta",798],["OGbheQg5LwI","Desafiado pelo melhor boxeador peso pesado coreano — Coreia do Sul ep. 01"],["YWP7I6Kme3s","Alex Pereira vs bodybuilder coreano — Coreia do Sul ep. 02"],["LdskDnCWmW8","Alex Pereira treinando com Tai Tuivasa"],["H4v0pAhoiqg","Sparring: Alex Pereira vs boxeador peso pesado"]]'></div>
     </div>
   </article>
@@ -491,7 +500,7 @@ section{position:relative}
         <div class="stat"><b data-count="1.3" data-dec="1" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.comments">comentários</span></div>
       </div>
       <div class="tags rv" data-i18n="c2.tags"><span>Canal no YouTube</span><span>2 anos</span><span>Viagem internacional</span><span>Captação</span><span>Edição</span></div>
-      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps-title mono rv"><span data-i18n="c.eps">Episódios · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
       <div class="eps rv" data-eps='[["JBmwl5ZQNUQ","Chegamos em Dubai! — Dubai #01",75],["jEGVw1g2-k4","Treinando com lendas do Muay Thai e Kickboxing — Dubai #02",75],["D5V5ChTbNs0","Kickboxing vs MMA: discussão no treino — Dubai #03",44],["9-3c7y5xOIE","Rangel puxa treino para Alex Pereira e seu treinador — Dubai #04",112],["obuJ8sj13jE","Revanche contra Alex Pereira — Dubai #05",263],["DegXTg3U6Uo","Alex Pereira é desafiado na academia — Dubai #06",818],["1Hn1Yc0ZC0I","Encontramos Steven Seagal e Hasbulla — Dubai #07",78],["RGo8cJTlgUk","Chegamos ao fim — Dubai #08",26]]'></div>
     </div>
   </article>
@@ -521,7 +530,7 @@ section{position:relative}
         </div>
       </div>
       <div class="tags rv" data-i18n="c3.tags"><span>Série documental</span><span>Surf</span><span>Lifestyle</span><span>Episódios piloto</span><span>Em negociação</span></div>
-      <div class="eps-title mono rv" data-i18n="c.eps"><span>Episódios</span><span>Arraste →</span></div>
+      <div class="eps-title mono rv"><span data-i18n="c.eps">Episódios · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
       <div class="eps rv" data-eps='[["cALSBSEoY4s","Nolan e o Mar — Episódio piloto"],["Zhc1uYi909c","Nolan e o Mar ep. 02 — Maldivas (teaser)"],["BxhcoQtiIl0","Ícaro Ronchi — Mentawai — May surf highlight"]]'></div>
     </div>
   </article>
@@ -577,7 +586,7 @@ section{position:relative}
         <p class="mono kicker" style="margin-bottom:18px">Instagram</p>
         <h3 data-i18n="reels.title">Reels que prendem<br>do primeiro segundo.</h3>
         <p data-i18n="reels.p">Vídeos verticais para atletas, artistas e marcas — filmados e editados por mim, ou só editados a partir do seu material.</p>
-        <a class="pill" href="https://www.instagram.com/luizsheep/" target="_blank" rel="noopener" data-i18n="reels.cta">Ver no Instagram ↗</a>
+        <a class="pill reels-go" href="reels.html" data-i18n="reels.cta">Ver os reels dos clientes →</a>
       </div>
       <div class="reels-nums">
         <div><b data-count="37" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="reels.n1">reels filmados e editados</span></div>
@@ -695,7 +704,7 @@ const EN = {
   "svc.5.t":"Advertising & events", "svc.5.p":"Fashion films, ads, promo series and conference aftermovies.",
   "svc.6.t":"Reels & Instagram", "svc.6.p":"Vertical videos shot and edited — or edit-only, from your own footage.",
   "case.featured":"Featured case", "c.watch":"Watch the episode ↗", "c.likes":"likes", "c.comments":"comments",
-  "c.eps":"<span>Episodes</span><span>Drag →</span>",
+  "c.eps":"Episodes · drag or use the arrows",
   "c1.kicker":"01 — Documentary series · Remote editing",
   "c1.type":"Inside Fight Week · Edited from Florianópolis for Las Vegas",
   "c1.label":"<span>Fight day behind the scenes · UFC 300</span><span>YouTube</span>",
@@ -730,7 +739,7 @@ const EN = {
   "work.title":"Work", "work.hint":"Drag sideways · click to watch",
   "reels.title":"Reels that hook<br>from the first second.",
   "reels.p":"Vertical videos for athletes, artists and brands — shot and edited by me, or edit-only from your footage.",
-  "reels.cta":"See on Instagram ↗", "reels.n1":"reels shot and edited", "reels.n2":"edit-only reels",
+  "reels.cta":"See the client reels →", "reels.n1":"reels shot and edited", "reels.n2":"edit-only reels",
   "xp.eyebrow":'<span class="kicker">03</span> — Experience',
   "xp.1.y":"2018 — present",
   "xp.1.t":"Sheep Films<small>Filmmaker, editor & founder</small>",
@@ -807,7 +816,7 @@ const META = {
   let dragMoved=false;
   document.addEventListener('click',e=>{
     const el=e.target.closest('[data-yt]'); if(!el) return;
-    if(el.closest('#track') && dragMoved) { e.preventDefault(); return; }
+    if(el.closest('#track, .eps') && dragMoved) { e.preventDefault(); return; }
     e.preventDefault(); openVideo(el.dataset.yt);
   });
 
@@ -921,11 +930,26 @@ const META = {
   document.querySelectorAll('[data-goto]').forEach(s=>s.addEventListener('click',()=>{
     render(s.dataset.goto); document.getElementById('trabalhos').scrollIntoView({behavior:reduce?'auto':'smooth'});
   }));
-  let down=false,sx=0,sl=0;
-  track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse')return; down=true;dragMoved=false;sx=e.clientX;sl=track.scrollLeft; });
-  addEventListener('pointermove',e=>{ if(!down)return; const dx=e.clientX-sx; if(Math.abs(dx)>5){dragMoved=true;track.classList.add('drag')} track.scrollLeft=sl-dx; });
-  addEventListener('pointerup',()=>{ if(!down)return; down=false; setTimeout(()=>{track.classList.remove('drag');dragMoved=false},0); });
-  track.addEventListener('dragstart',e=>e.preventDefault());
+  /* arrastar com o mouse (no celular o dedo já desliza naturalmente) */
+  let dragEl=null,sx=0,sl=0;
+  function draggable(el){
+    el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0)return; dragEl=el;dragMoved=false;sx=e.clientX;sl=el.scrollLeft; });
+    el.addEventListener('dragstart',e=>e.preventDefault());
+  }
+  addEventListener('pointermove',e=>{ if(!dragEl)return; const dx=e.clientX-sx; if(Math.abs(dx)>5){dragMoved=true;dragEl.classList.add('drag')} if(dragMoved) dragEl.scrollLeft=sl-dx; });
+  addEventListener('pointerup',()=>{ if(!dragEl)return; const el=dragEl; dragEl=null; setTimeout(()=>{el.classList.remove('drag');dragMoved=false},0); });
+  draggable(track);
+  /* faixas de episódios: arrastar + setas */
+  document.querySelectorAll('.eps').forEach(box=>{
+    draggable(box);
+    const head=box.previousElementSibling, [bPrev,bNext]=head.querySelectorAll('.eps-nav button');
+    const stepEp=()=>((box.querySelector('.ep')?.offsetWidth||260)+12)*2;
+    bPrev.onclick=()=>box.scrollBy({left:-stepEp(),behavior:'smooth'});
+    bNext.onclick=()=>box.scrollBy({left:stepEp(),behavior:'smooth'});
+    const upd=()=>{ const max=box.scrollWidth-box.clientWidth;
+      head.classList.toggle('no-scroll',max<4); bPrev.disabled=box.scrollLeft<4; bNext.disabled=box.scrollLeft>max-4; box.classList.toggle('at-end',box.scrollLeft>max-4); };
+    box.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  });
   const step=()=>(track.querySelector('.card')?.offsetWidth||300)+16;
   document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
   document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
@@ -939,6 +963,7 @@ const META = {
     splitStatement(); statementFrame();
     document.querySelectorAll('[data-count][data-done]').forEach(el=>el.textContent=fmtCount(el,parseFloat(el.dataset.count)));
     refreshViews(); renderChips(); render(currentCat);
+    document.querySelectorAll('a.reels-go').forEach(a=>a.setAttribute('href',`reels.html?lang=${lang}`));
     document.querySelectorAll('.lang button').forEach(b=>{ const on=b.dataset.lang===lang; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
     if(fromUser){
       try{ localStorage.setItem('lang',lang) }catch(e){}
