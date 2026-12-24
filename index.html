@@ -384,7 +384,7 @@ section{position:relative}
         </div>
         <div class="facts">
           <div class="fact"><b data-count="10" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.1">anos filmando e editando</span></div>
-          <div class="fact"><b data-count="2.8" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="fact.2">views só nas séries Poatan e Dubai</span></div>
+          <div class="fact"><b data-count="9.1" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="fact.2">views só nos vídeos do Poatan e na série de Dubai</span></div>
           <div class="fact"><b data-count="90" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.3">vídeos no portfólio</span></div>
         </div>
       </div>
@@ -463,7 +463,7 @@ section{position:relative}
       </div>
       <div class="tags rv" data-i18n="c1.tags"><span>Edição</span><span>Edição remota</span><span>Entrega no mesmo dia</span><span>YouTube</span></div>
       <div class="eps-title mono rv"><span data-i18n="c.eps">Episódios · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
-      <div class="eps rv" data-eps='[["zPpNX7LlQxI","Chegamos em Las Vegas — Alex Pereira no UFC 300",77],["qOOMiOHjaXc","Alex Pereira encontra Jamahal Hill e Charles do Bronx no UFC PI",443],["9p1OdFZCyOg","Alex Pereira nocauteou seu oponente no UFC 300 — Bastidores do dia da luta",798],["OGbheQg5LwI","Desafiado pelo melhor boxeador peso pesado coreano — Coreia do Sul ep. 01"],["YWP7I6Kme3s","Alex Pereira vs bodybuilder coreano — Coreia do Sul ep. 02"],["LdskDnCWmW8","Alex Pereira treinando com Tai Tuivasa"],["H4v0pAhoiqg","Sparring: Alex Pereira vs boxeador peso pesado"]]'></div>
+      <div class="eps rv" data-eps='[["zPpNX7LlQxI","Chegamos em Las Vegas — Alex Pereira no UFC 300",77],["qOOMiOHjaXc","Alex Pereira encontra Jamahal Hill e Charles do Bronx no UFC PI",443],["9p1OdFZCyOg","Alex Pereira nocauteou seu oponente no UFC 300 — Bastidores do dia da luta",798],["OGbheQg5LwI","Desafiado pelo melhor boxeador peso pesado coreano — Coreia do Sul ep. 01",2200],["YWP7I6Kme3s","Alex Pereira vs bodybuilder coreano — Coreia do Sul ep. 02",249],["LdskDnCWmW8","Alex Pereira treinando com Tai Tuivasa",1700],["H4v0pAhoiqg","Sparring: Alex Pereira vs boxeador peso pesado",2200]]'></div>
     </div>
   </article>
 
@@ -692,7 +692,7 @@ const EN = {
   "about.p3":"Over the past 10 years I've worked across YouTube, sports, lifestyle and documentary, alongside athletes, musicians, creators and brands — always searching for authenticity, emotion and connection. Today, through <strong>Sheep Films</strong>, my goal is to create films and content that feel real.",
   "about.sig":"<b>Luiz Henrique Carneiro</b>Filmmaker & editor · Florianópolis, Brazil",
   "about.langs":"<span>Portuguese</span><span>English</span><span>Available for projects in Brazil and abroad</span>",
-  "fact.1":"years shooting and editing", "fact.2":"views on the Poatan and Dubai series alone", "fact.3":"videos in the portfolio",
+  "fact.1":"years shooting and editing", "fact.2":"views on the Poatan videos and Dubai series alone", "fact.3":"videos in the portfolio",
   "tools.title":"From set to <em>final cut</em>",
   "tool.color":"Color correction", "tool.yt":"YouTube content", "tool.strategy":"Content strategy",
   "clients.title":"I've shot and edited for",
@@ -787,7 +787,12 @@ const META = {
   document.querySelectorAll('.media[data-yt]').forEach(m=>m.prepend(thumb(m.dataset.yt)));
 
   /* episódios */
-  const viewsLabel=n=>lang==='en'?`${n}K views`:`${n} mil views`;
+  /* números em milhares: 443 = 443 mil · 2200 = 2,2 mi */
+  const viewsLabel=n=>{
+    n=+n; const en=lang==='en';
+    if(n>=1000){ const m=(n/1000).toLocaleString(en?'en-US':'pt-BR',{maximumFractionDigits:1}); return en?`${m}M views`:`${m} mi views`; }
+    return en?`${n}K views`:`${n} mil views`;
+  };
   document.querySelectorAll('.eps[data-eps]').forEach(box=>{
     JSON.parse(box.dataset.eps).forEach(([id,t,n])=>{
       const b=document.createElement('button'); b.className='ep'; b.type='button'; b.dataset.yt=id;
