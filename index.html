@@ -186,6 +186,7 @@ section{position:relative}
 .stat{padding:28px 26px 26px;border-right:1px solid var(--line);min-height:150px;display:flex;flex-direction:column}
 .stat:last-child{border-right:0}
 .stats.next{margin-top:12px}
+.stats.duo{grid-template-columns:2fr 1fr}
 .stat b{font-weight:300;font-size:clamp(36px,4vw,58px);letter-spacing:-.035em;line-height:1}
 .stat span{color:var(--muted);font-size:13px;margin-top:10px}
 .bars{margin-top:auto;padding-top:18px;display:flex;align-items:flex-end;gap:6px;height:84px}
@@ -304,7 +305,7 @@ section{position:relative}
   .brand span:last-child{font-size:14px}
   .hud,.corner{display:none}
   .hero-sub{bottom:24vh}
-  .stats{grid-template-columns:1fr}
+  .stats,.stats.duo{grid-template-columns:1fr}
   .stat{border-right:0;border-bottom:1px solid var(--line);min-height:0}
   .stat:last-child{border-bottom:0}
   .port-ctrl{display:none}
@@ -542,9 +543,16 @@ section{position:relative}
         <div class="stat"><b data-count="100" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="cm.s2">inscritos quando saí, começando do primeiro vídeo</span></div>
         <div class="stat"><b data-count="199" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.today">inscritos hoje</span></div>
       </div>
+      <div class="stats next duo rv">
+        <div class="stat"><b data-count="1.4" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="cm.s3">visualizações em apenas 4 vídeos</span>
+          <div class="bars"><i style="--h:100%;transition-delay:0.00s" title="Um coreano me desafiou · 647k"></i><i style="--h:57%;transition-delay:0.08s" title="Fisiculturista me desafiou · 369k"></i><i style="--h:36%;transition-delay:0.16s" title="Treino de boxe insano · 233k"></i><i style="--h:25%;transition-delay:0.24s" title="Fui desafiada no futevôlei · 163k"></i></div>
+          <div class="bars-cap"><span data-i18n="cm.b1">647 mil</span><span data-i18n="cm.b2">163 mil</span></div>
+        </div>
+        <div class="stat"><b data-count="37" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="cm.s4">curtidas nesses 4 vídeos</span></div>
+      </div>
       <div class="tags rv" data-i18n="cm.tags"><span>Canal no YouTube</span><span>2 anos</span><span>130 vídeos</span><span>Captação</span></div>
       <div class="eps-title mono rv"><span data-i18n="cm.eps">Vídeos · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
-      <div class="eps rv" data-eps='[["6jH786vMSmo","Sparring brutal de Muay Thai"],["Qg5BcuR829w","Lutadora de Muay Thai no Aikido — primeira aula"],["qUS10J3PiHE","Treino de boxe insano"],["zteCDfgWSyE","Invadimos a casa do Rey Physique"]]'></div>
+      <div class="eps rv" data-eps='[["koYNX9jqrsE","Um coreano me desafiou — Maria Vieira vs Rapha Chung",647],["lI_rWfp4VHo","Fisiculturista me desafiou — treino de atleta wellness",369],["qUS10J3PiHE","Treino de boxe insano",233],["HdopQcFUO-g","Fui desafiada no futevôlei",163],["6jH786vMSmo","Sparring brutal de Muay Thai"],["Qg5BcuR829w","Lutadora de Muay Thai no Aikido — primeira aula"],["zteCDfgWSyE","Invadimos a casa do Rey Physique"]]'></div>
     </div>
   </article>
 
@@ -767,6 +775,7 @@ const EN = {
   "cm.label":"<span>Muay Thai sparring</span><span>YouTube</span>",
   "cm.txt":"<p><b>The project.</b> Also with Korner Management, I shot the first video on Maria Vieira's channel and stayed for two years: 130 videos shot by me, from training and sparring to trying out other sports. Editing was handled by an editor on the team.</p><p><b>The growth.</b> By the time I wrapped up my work on the channel, it had reached 100K subscribers. Today it has 199K.</p>",
   "cm.s1":"videos shot in two years", "cm.s2":"subscribers when I left, starting from the first video",
+  "cm.s3":"views across just 4 videos", "cm.s4":"likes on those 4 videos", "cm.b1":"647K", "cm.b2":"163K",
   "cm.tags":"<span>YouTube channel</span><span>2 years</span><span>130 videos</span><span>Shooting</span>",
   "cm.eps":"Videos · drag or use the arrows",
   "c2.s1":"views across the 8 Dubai episodes",
