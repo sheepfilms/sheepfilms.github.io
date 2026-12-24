@@ -186,12 +186,14 @@ section{position:relative}
 .stat{padding:28px 26px 26px;border-right:1px solid var(--line);min-height:150px;display:flex;flex-direction:column}
 .stat:last-child{border-right:0}
 .stats.next{margin-top:12px}
-.stats.duo{grid-template-columns:2fr 1fr}
+.stats.duo{grid-template-columns:2fr 1fr 1fr}
 .stat b{font-weight:300;font-size:clamp(36px,4vw,58px);letter-spacing:-.035em;line-height:1}
 .stat span{color:var(--muted);font-size:13px;margin-top:10px}
 .bars{margin-top:auto;padding-top:18px;display:flex;align-items:flex-end;gap:6px;height:84px}
 .bars i{flex:1;height:var(--h);min-height:3px;border-radius:3px 3px 0 0;background:linear-gradient(var(--accent),rgba(255,59,47,.18));transform:scaleY(0);transform-origin:bottom;transition:transform 1.2s var(--ease)}
 .in .bars i{transform:scaleY(1)}
+.bars.many{gap:1px}
+.bars.many i{border-radius:1px 1px 0 0;min-height:2px}
 .bars-cap{display:flex;justify-content:space-between;margin-top:8px;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.1em}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,4vw,48px)}
 .tags span{border:1px solid var(--line-2);border-radius:999px;padding:10px 18px;font-size:14px;color:var(--muted)}
@@ -386,7 +388,7 @@ section{position:relative}
         </div>
         <div class="facts">
           <div class="fact"><b data-count="10" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.1">anos filmando e editando</span></div>
-          <div class="fact"><b data-count="10.5" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="fact.2">views só nos vídeos do Poatan, da Maria Vieira e na série de Dubai</span></div>
+          <div class="fact"><b data-count="17.9" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="fact.2">views só nos vídeos do Poatan, da Maria Vieira e na série de Dubai</span></div>
           <div class="fact"><b data-count="90" data-suffix="+" data-suffix-en="+">0</b><span data-i18n="fact.3">vídeos no portfólio</span></div>
         </div>
       </div>
@@ -534,23 +536,24 @@ section{position:relative}
       </div>
       <div class="case-body">
         <div class="txt rv" data-i18n="cm.txt">
-          <p><b>O projeto.</b> Também pela Korner Management, gravei o primeiro vídeo do canal da Maria Vieira e segui com ela por dois anos: 130 vídeos gravados por mim, entre treinos, sparrings e desafios em outras modalidades. A edição ficou com uma editora da equipe.</p>
+          <p><b>O projeto.</b> Também pela Korner Management, gravei o primeiro vídeo do canal da Maria Vieira e segui com ela por dois anos: 114 vídeos gravados por mim, entre treinos, sparrings e desafios em outras modalidades. A edição ficou com uma editora da equipe.</p>
           <p><b>O crescimento.</b> Quando encerrei meu trabalho no canal, ele tinha alcançado a marca de 100 mil inscritos. Hoje são 199 mil.</p>
         </div>
       </div>
       <div class="stats rv">
-        <div class="stat"><b data-count="130">0</b><span data-i18n="cm.s1">vídeos gravados em dois anos</span></div>
+        <div class="stat"><b data-count="114">0</b><span data-i18n="cm.s1">vídeos gravados em dois anos</span></div>
         <div class="stat"><b data-count="100" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="cm.s2">inscritos quando saí, começando do primeiro vídeo</span></div>
         <div class="stat"><b data-count="199" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="c.today">inscritos hoje</span></div>
       </div>
       <div class="stats next duo rv">
-        <div class="stat"><b data-count="1.4" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="cm.s3">visualizações em apenas 4 vídeos</span>
-          <div class="bars"><i style="--h:100%;transition-delay:0.00s" title="Um coreano me desafiou · 647k"></i><i style="--h:57%;transition-delay:0.08s" title="Fisiculturista me desafiou · 369k"></i><i style="--h:36%;transition-delay:0.16s" title="Treino de boxe insano · 233k"></i><i style="--h:25%;transition-delay:0.24s" title="Fui desafiada no futevôlei · 163k"></i></div>
-          <div class="bars-cap"><span data-i18n="cm.b1">647 mil</span><span data-i18n="cm.b2">163 mil</span></div>
+        <div class="stat"><b data-count="8.7" data-dec="1" data-suffix=" mi" data-suffix-en="M">0</b><span data-i18n="cm.s3">visualizações somando os 114 vídeos</span>
+          <div class="bars many"><i style="--h:6%;transition-delay:0.00s"></i><i style="--h:22%;transition-delay:0.01s"></i><i style="--h:7%;transition-delay:0.02s"></i><i style="--h:15%;transition-delay:0.02s"></i><i style="--h:4%;transition-delay:0.03s"></i><i style="--h:4%;transition-delay:0.04s"></i><i style="--h:3%;transition-delay:0.05s"></i><i style="--h:1%;transition-delay:0.06s"></i><i style="--h:1%;transition-delay:0.06s"></i><i style="--h:4%;transition-delay:0.07s"></i><i style="--h:1%;transition-delay:0.08s"></i><i style="--h:7%;transition-delay:0.09s"></i><i style="--h:1%;transition-delay:0.10s"></i><i style="--h:3%;transition-delay:0.10s"></i><i style="--h:3%;transition-delay:0.11s"></i><i style="--h:55%;transition-delay:0.12s"></i><i style="--h:1%;transition-delay:0.13s"></i><i style="--h:5%;transition-delay:0.14s"></i><i style="--h:1%;transition-delay:0.14s"></i><i style="--h:9%;transition-delay:0.15s"></i><i style="--h:2%;transition-delay:0.16s"></i><i style="--h:2%;transition-delay:0.17s"></i><i style="--h:7%;transition-delay:0.18s"></i><i style="--h:19%;transition-delay:0.18s"></i><i style="--h:1%;transition-delay:0.19s"></i><i style="--h:12%;transition-delay:0.20s"></i><i style="--h:4%;transition-delay:0.21s"></i><i style="--h:7%;transition-delay:0.22s"></i><i style="--h:7%;transition-delay:0.22s"></i><i style="--h:1%;transition-delay:0.23s"></i><i style="--h:2%;transition-delay:0.24s"></i><i style="--h:2%;transition-delay:0.25s"></i><i style="--h:1%;transition-delay:0.26s"></i><i style="--h:5%;transition-delay:0.26s"></i><i style="--h:4%;transition-delay:0.27s"></i><i style="--h:10%;transition-delay:0.28s"></i><i style="--h:24%;transition-delay:0.29s"></i><i style="--h:1%;transition-delay:0.30s"></i><i style="--h:2%;transition-delay:0.30s"></i><i style="--h:5%;transition-delay:0.31s"></i><i style="--h:1%;transition-delay:0.32s"></i><i style="--h:3%;transition-delay:0.33s"></i><i style="--h:1%;transition-delay:0.34s"></i><i style="--h:2%;transition-delay:0.34s"></i><i style="--h:2%;transition-delay:0.35s"></i><i style="--h:1%;transition-delay:0.36s"></i><i style="--h:10%;transition-delay:0.37s"></i><i style="--h:1%;transition-delay:0.38s"></i><i style="--h:1%;transition-delay:0.38s"></i><i style="--h:1%;transition-delay:0.39s"></i><i style="--h:7%;transition-delay:0.40s"></i><i style="--h:3%;transition-delay:0.41s"></i><i style="--h:3%;transition-delay:0.42s"></i><i style="--h:9%;transition-delay:0.42s"></i><i style="--h:3%;transition-delay:0.43s"></i><i style="--h:100%;transition-delay:0.44s"></i><i style="--h:3%;transition-delay:0.45s"></i><i style="--h:2%;transition-delay:0.46s"></i><i style="--h:1%;transition-delay:0.46s"></i><i style="--h:2%;transition-delay:0.47s"></i><i style="--h:1%;transition-delay:0.48s"></i><i style="--h:4%;transition-delay:0.49s"></i><i style="--h:4%;transition-delay:0.50s"></i><i style="--h:6%;transition-delay:0.50s"></i><i style="--h:2%;transition-delay:0.51s"></i><i style="--h:5%;transition-delay:0.52s"></i><i style="--h:2%;transition-delay:0.53s"></i><i style="--h:9%;transition-delay:0.54s"></i><i style="--h:3%;transition-delay:0.54s"></i><i style="--h:4%;transition-delay:0.55s"></i><i style="--h:3%;transition-delay:0.56s"></i><i style="--h:4%;transition-delay:0.57s"></i><i style="--h:3%;transition-delay:0.58s"></i><i style="--h:3%;transition-delay:0.58s"></i><i style="--h:14%;transition-delay:0.59s"></i><i style="--h:3%;transition-delay:0.60s"></i><i style="--h:19%;transition-delay:0.61s"></i><i style="--h:2%;transition-delay:0.62s"></i><i style="--h:3%;transition-delay:0.62s"></i><i style="--h:4%;transition-delay:0.63s"></i><i style="--h:38%;transition-delay:0.64s"></i><i style="--h:6%;transition-delay:0.65s"></i><i style="--h:2%;transition-delay:0.66s"></i><i style="--h:6%;transition-delay:0.66s"></i><i style="--h:3%;transition-delay:0.67s"></i><i style="--h:10%;transition-delay:0.68s"></i><i style="--h:9%;transition-delay:0.69s"></i><i style="--h:10%;transition-delay:0.70s"></i><i style="--h:2%;transition-delay:0.70s"></i><i style="--h:5%;transition-delay:0.71s"></i><i style="--h:5%;transition-delay:0.72s"></i><i style="--h:15%;transition-delay:0.73s"></i><i style="--h:7%;transition-delay:0.74s"></i><i style="--h:7%;transition-delay:0.74s"></i><i style="--h:3%;transition-delay:0.75s"></i><i style="--h:6%;transition-delay:0.76s"></i><i style="--h:3%;transition-delay:0.77s"></i><i style="--h:30%;transition-delay:0.78s"></i><i style="--h:22%;transition-delay:0.78s"></i><i style="--h:9%;transition-delay:0.79s"></i><i style="--h:2%;transition-delay:0.80s"></i><i style="--h:2%;transition-delay:0.81s"></i><i style="--h:66%;transition-delay:0.82s"></i><i style="--h:19%;transition-delay:0.82s"></i><i style="--h:3%;transition-delay:0.83s"></i><i style="--h:2%;transition-delay:0.84s"></i><i style="--h:8%;transition-delay:0.85s"></i><i style="--h:17%;transition-delay:0.86s"></i><i style="--h:11%;transition-delay:0.86s"></i><i style="--h:3%;transition-delay:0.87s"></i><i style="--h:13%;transition-delay:0.88s"></i><i style="--h:7%;transition-delay:0.89s"></i><i style="--h:2%;transition-delay:0.90s"></i><i style="--h:14%;transition-delay:0.90s"></i></div>
+          <div class="bars-cap"><span data-i18n="cm.b1">Cada barra é um vídeo</span></div>
         </div>
-        <div class="stat"><b data-count="37" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="cm.s4">curtidas nesses 4 vídeos</span></div>
+        <div class="stat"><b data-count="23">0</b><span data-i18n="cm.s4">vídeos com 100 mil visualizações ou mais</span></div>
+        <div class="stat"><b data-count="982" data-suffix=" mil" data-suffix-en="K">0</b><span data-i18n="cm.s5">visualizações no vídeo mais visto</span></div>
       </div>
-      <div class="tags rv" data-i18n="cm.tags"><span>Canal no YouTube</span><span>2 anos</span><span>130 vídeos</span><span>Captação</span></div>
+      <div class="tags rv" data-i18n="cm.tags"><span>Canal no YouTube</span><span>2 anos</span><span>114 vídeos</span><span>Captação</span></div>
       <div class="eps-title mono rv"><span data-i18n="cm.eps">Vídeos · arraste ou use as setas</span><span class="eps-nav"><button type="button" data-dir="-1" aria-label="←">←</button><button type="button" data-dir="1" aria-label="→">→</button></span></div>
       <div class="eps rv" data-eps='[["koYNX9jqrsE","Um coreano me desafiou — Maria Vieira vs Rapha Chung",647],["lI_rWfp4VHo","Fisiculturista me desafiou — treino de atleta wellness",369],["qUS10J3PiHE","Treino de boxe insano",233],["HdopQcFUO-g","Fui desafiada no futevôlei",163],["6jH786vMSmo","Sparring brutal de Muay Thai"],["Qg5BcuR829w","Lutadora de Muay Thai no Aikido — primeira aula"],["zteCDfgWSyE","Invadimos a casa do Rey Physique"]]'></div>
     </div>
@@ -773,10 +776,10 @@ const EN = {
   "cm.type":"From the first video to 100K subscribers",
   "cm.watch":"Watch a video ↗",
   "cm.label":"<span>Muay Thai sparring</span><span>YouTube</span>",
-  "cm.txt":"<p><b>The project.</b> Also with Korner Management, I shot the first video on Maria Vieira's channel and stayed for two years: 130 videos shot by me, from training and sparring to trying out other sports. Editing was handled by an editor on the team.</p><p><b>The growth.</b> By the time I wrapped up my work on the channel, it had reached 100K subscribers. Today it has 199K.</p>",
+  "cm.txt":"<p><b>The project.</b> Also with Korner Management, I shot the first video on Maria Vieira's channel and stayed for two years: 114 videos shot by me, from training and sparring to trying out other sports. Editing was handled by an editor on the team.</p><p><b>The growth.</b> By the time I wrapped up my work on the channel, it had reached 100K subscribers. Today it has 199K.</p>",
   "cm.s1":"videos shot in two years", "cm.s2":"subscribers when I left, starting from the first video",
-  "cm.s3":"views across just 4 videos", "cm.s4":"likes on those 4 videos", "cm.b1":"647K", "cm.b2":"163K",
-  "cm.tags":"<span>YouTube channel</span><span>2 years</span><span>130 videos</span><span>Shooting</span>",
+  "cm.s3":"views across all 114 videos", "cm.s4":"videos with 100K views or more", "cm.s5":"views on the most-watched video", "cm.b1":"Each bar is one video",
+  "cm.tags":"<span>YouTube channel</span><span>2 years</span><span>114 videos</span><span>Shooting</span>",
   "cm.eps":"Videos · drag or use the arrows",
   "c2.s1":"views across the 8 Dubai episodes",
   "c2.tags":"<span>YouTube channel</span><span>2 years</span><span>International travel</span><span>Shooting</span><span>Editing</span>",
